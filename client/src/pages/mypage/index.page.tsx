@@ -1,11 +1,12 @@
 import { Button, FormControlLabel, Radio, RadioGroup, TextField } from '@mui/material';
 import { useAtom } from 'jotai';
+import Link from 'next/link';
 import { userAtom } from '../../atoms/user';
 import { BasicHeaderLogined } from '../@components/BasicHeaderLogined/BasicHeaderLogined';
 import ImageUpload from '../@components/ImageUpload';
 import styles from './index.module.css';
 
-function myPage() {
+function MyPage() {
   const [user] = useAtom(userAtom);
   const name = user?.displayName?.split(' ');
   const firstName = name?.[1];
@@ -16,8 +17,32 @@ function myPage() {
     <div>
       <BasicHeaderLogined user={user} />
       <div className={styles.container}>
+        {/* ここにdivでタブを作りたい */}
+        <div className={styles.tabmain}>
+          <Link href="http://localhost:3000/mypage/account">
+            <div className={styles.tab}>ゲームアカウント連携</div>
+          </Link>
+          <Link href="http://localhost:3000/mypage/profile">
+            <div className={styles.tab}>プロフィール</div>
+          </Link>
+          <Link href="http://localhost:3000/mypage/skillpr">
+            <div className={styles.tab}>スキルPR</div>
+          </Link>
+          <Link href="http://localhost:3000/mypage/experience">
+            <div className={styles.tab}>経歴情報</div>
+          </Link>
+          <Link href="http://localhost:3000/mypage/preferences">
+            <div className={styles.tab}>希望条件</div>
+          </Link>
+          <Link href="http://localhost:3000/mypage/applications">
+            <div className={styles.tab}>応募履歴</div>
+          </Link>
+          <Link href="http://localhost:3000/mypage/resume">
+            <div className={styles.tab}>履歴書登録</div>
+          </Link>
+        </div>
         <div>
-          <h1 className={styles.header}>名前・プロフィール変更</h1>
+          <div className={styles.header}>名前・プロフィール変更</div>
 
           <div id="separated">
             <div className={styles.title}>名前</div>
@@ -82,4 +107,4 @@ function myPage() {
   );
 }
 
-export default myPage;
+export default MyPage;
