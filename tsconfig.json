@@ -2,11 +2,6 @@
   "compilerOptions": {
     "target": "es5",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "baseUrl": ".",
-    "paths": {
-      "$/*": ["./server/*"],
-      "$prisma/*": ["./server/node_modules/.prisma/*"]
-    },
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -22,6 +17,5 @@
     "types": ["vitest/importMeta"],
     "incremental": true
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "*.js", ".eslintrc.js"],
-  "exclude": ["node_modules", "server"]
+  "include": ["**/*.ts", "**/*.tsx", "*.js", ".eslintrc.js"]
 }
