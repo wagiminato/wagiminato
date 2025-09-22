@@ -1,6 +1,6 @@
-import { getUserModel } from '$/middleware/firebaseAdmin';
-import { userIdParser } from '$/service/idParsers';
-import type { UserModel } from 'commonTypesWithClient/models';
+import type { UserModel } from '$/commonTypesWithClient/models';
+import { getUserRecord } from '$/middleware/firebaseAdmin';
+import { usersRepo } from '$/repository/usersRepo';
 import { defineHooks } from './$relay';
 
 export type AdditionalRequest = {
@@ -9,18 +9,13 @@ export type AdditionalRequest = {
 
 export default defineHooks(() => ({
   preHandler: async (req, res) => {
-    const user = await getUserModel(req.cookies.session);
+    const user = await getUserRecord(req.cookies.session);
 
     if (!user) {
       res.status(401).send();
       return;
     }
 
-    req.user = {
-      id: userIdParser.parse(user.uid),
-      email: user.email ?? '',
-      displayName: user.displayName,
-      photoURL: user.photoURL,
-    };
+    req.user = usersRepo.recordToModel(user);
   },
 }));
